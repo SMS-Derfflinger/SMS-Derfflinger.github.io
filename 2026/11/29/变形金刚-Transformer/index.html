@@ -367,7 +367,7 @@ mjx-container[display="true"] + br {
                     
                         &nbsp; | &nbsp;
                     
-                     <span>字数总计：4.9k</span>
+                     <span>字数总计：5k</span>
                 
                 
                     
@@ -512,6 +512,8 @@ mjx-container[display="true"] + br {
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">源语言 src                  目标语言 tgt</span><br><span class="line">"I love you"                "&lt;bos&gt; 我 爱"</span><br><span class="line">      │                          │</span><br><span class="line">Source Embedding           Target Embedding</span><br><span class="line">      │                          │</span><br><span class="line">Positional Encoding       Positional Encoding</span><br><span class="line">      │                          │</span><br><span class="line">Encoder × 6                    Decoder × 6</span><br><span class="line">      │                          │</span><br><span class="line">      └── Memory ────────────────┤ Cross-Attention</span><br><span class="line">                                 │</span><br><span class="line">                           OutputGenerator</span><br><span class="line">                                 │</span><br><span class="line">                           目标 Token 预测</span><br></pre></td></tr></table></figure>
 <p><a href="/img/ai%20learn/assets/transformer-encoder-decoder.svg" title="Transformer 的编码器、解码器与交叉注意力数据流" class="gallery-item" style="box-shadow: none;"> <img src="/img/ai%20learn/assets/transformer-encoder-decoder.svg" alt="Transformer 的编码器、解码器与交叉注意力数据流"></a></p>
 <p>（BTW，自回归推理中，新 Token 的 Q K V 每一轮都要计算，但是历史 Token 的 K V 不用重复算，这也是 KV cache 的理论来源）</p>
+<hr>
+<p>代码参考：Harvard NLP《<a target="_blank" rel="noopener" href="https://nlp.seas.harvard.edu/annotated-transformer/">The Annotated Transformer</a>》</p>
 </div>
     </div>
 
