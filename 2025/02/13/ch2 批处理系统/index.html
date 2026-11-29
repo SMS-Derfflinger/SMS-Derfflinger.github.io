@@ -361,7 +361,7 @@ mjx-container[display="true"] + br {
             <div class="post-head-meta-center">
         
                 
-                    <span>最近更新：2026-05-18</span> 
+                    <span>最近更新：2026-11-29</span> 
                 
                 
                     
@@ -442,7 +442,7 @@ mjx-container[display="true"] + br {
 <p> <strong>断点</strong> (Breakpoint) 和 <strong>执行环境调用</strong> (Environment call) 两种异常（为了与其他非有意为之的异常区分，会把这种有意为之的指令称为 <em>陷入</em> 或 <em>trap</em> 类指令，此处的陷入为操作系统中传统概念）是通过在上层软件中执行一条特定的指令触发的：执行 <code>ebreak</code> 这条指令之后就会触发断点陷入异常；而执行 <code>ecall</code> 这条指令时候则会随着 CPU 当前所处特权级而触发不同的异常。</p>
 </blockquote>
 <p>当一个特权级切换（通常是因为异常或中断）发生时，CPU会中断当前执行的代码，并切换到更高特权级的代码。处理完异常后，CPU需要返回到被中断的程序，继续从原来暂停的位置恢复执行。这种恢复执行的过程在RISC-V中通常会通过<strong>异常返回</strong>（Exception Return）机制来实现。它通过存储和恢复当前执行状态来确保程序能够在正确的地方继续执行。</p>
-<p>当某些操作或请求需要由更高权限的代码处理时，CPU会从较低权限级切换到较高权限级。这时就需要切换执行环境并执行必要的操作。<br><a href="/img/rCore/asserts/Pasted%20image%2020250207160741.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/asserts/Pasted%20image%2020250207160741.png"></a></p>
+<p>当某些操作或请求需要由更高权限的代码处理时，CPU会从较低权限级切换到较高权限级。这时就需要切换执行环境并执行必要的操作。<br><a href="/img/rCore/assets/Pasted%20image%2020250207160741.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/assets/Pasted%20image%2020250207160741.png"></a></p>
 <h2 id="实现应用程序"><a href="#实现应用程序" class="headerlink" title="实现应用程序"></a>实现应用程序</h2><p>本节主要讲解如何设计实现被批处理系统逐个加载并运行的应用程序。假定在用户态下运行。应用程序的设计实现要点是内存布局和设计系统调用。</p>
 <p>在 <code>user/src</code> 目录下，<code>bin</code> 里面有多个用户程序文件，<code>user</code> 目录下的 <code>lib.rs</code> 以及它引用的若干子模块作为 <code>bin</code> 目录下的源程序所依赖的用户库，等价于其他编程语言提供的标准库，定义了用户库的入口点，封装了一些<code>syscall</code>。</p>
 <p>系统调用实际上是汇编指令级别的二进制接口，在具体实现的时候，需要使用内联汇编，在指定的寄存器中放入参数。在 RISC-V 调用规范中，约定寄存器 <code>a0~a6</code> 保存系统调用的参数， <code>a0</code> 保存系统调用的返回值， <code>a7</code> 用来传递 syscall ID。</p>

@@ -361,7 +361,7 @@ mjx-container[display="true"] + br {
             <div class="post-head-meta-center">
         
                 
-                    <span>最近更新：2026-05-18</span> 
+                    <span>最近更新：2026-11-29</span> 
                 
                 
                     
@@ -421,7 +421,7 @@ mjx-container[display="true"] + br {
 <li><code>easy-fs</code> 是简易文件系统的本体；</li>
 <li><code>easy-fs-fuse</code> 是能在开发环境中运行的应用程序，用于将应用打包为 easy-fs 格式的文件系统镜像，也可以用来对 <code>easy-fs</code> 进行测试。</li>
 </ul>
-<p><code>easy-fs</code> crate的设计分为5个抽象层，如图：<br><a href="/img/rCore/asserts/Pasted%20image%2020250420162011.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/asserts/Pasted%20image%2020250420162011.png"></a></p>
+<p><code>easy-fs</code> crate的设计分为5个抽象层，如图：<br><a href="/img/rCore/assets/Pasted%20image%2020250420162011.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/assets/Pasted%20image%2020250420162011.png"></a></p>
 <ul>
 <li>磁盘块设备接口层：以块为单位对磁盘块设备进行读写的 trait 接口</li>
 <li>块缓存层：在内存中缓存磁盘块的数据，避免频繁读写磁盘</li>
@@ -433,7 +433,7 @@ mjx-container[display="true"] + br {
 <p>块缓存层实际上就是把内存作为磁盘的缓存，在读写的情况比较多时，可以将缓冲区统一管理起来。要读写一个块的时候，首先去全局管理器中查看这个块是否已被缓存到内存缓冲区中，然后类似其它场景中（比如CPU中）的缓存操作。块缓存 <code>BlockChche</code> 中保存了一个字节数组，对应的磁盘中的块的编号，底层块设备的引用，和 <code>modified</code> 位。</p>
 <figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">pub</span> <span class="keyword">struct</span> <span class="title class_">BlockCache</span> {</span><br><span class="line">    cache: [<span class="type">u8</span>; BLOCK_SZ],</span><br><span class="line">    block_id: <span class="type">usize</span>,</span><br><span class="line">    block_device: Arc&lt;<span class="keyword">dyn</span> BlockDevice&gt;,</span><br><span class="line">    modified: <span class="type">bool</span>,</span><br><span class="line">}</span><br></pre></td></tr></table></figure>
 <p>然后，在块缓存全局管理器 <code>BlockCacheManager</code> 中使用队列维护一些块缓存。</p>
-<p>磁盘数据结构层的代码在 <code>layout.rs</code> 和 <code>bitmap.rs</code> 中，即一块磁盘中存储的数据的数据结构，磁盘布局按照块编号从小到大顺序地分成 5 个不同属性的连续区域：<a href="/img/rCore/asserts/Pasted%20image%2020250420203706.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/asserts/Pasted%20image%2020250420203706.png"></a></p>
+<p>磁盘数据结构层的代码在 <code>layout.rs</code> 和 <code>bitmap.rs</code> 中，即一块磁盘中存储的数据的数据结构，磁盘布局按照块编号从小到大顺序地分成 5 个不同属性的连续区域：<a href="/img/rCore/assets/Pasted%20image%2020250420203706.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/assets/Pasted%20image%2020250420203706.png"></a></p>
 <ul>
 <li>超级块，用于检查合法性，和定位其他连续区域的位置</li>
 <li>索引节点位图，记录后面的索引节点区域中分配情况</li>

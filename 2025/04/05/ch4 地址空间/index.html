@@ -361,7 +361,7 @@ mjx-container[display="true"] + br {
             <div class="post-head-meta-center">
         
                 
-                    <span>最近更新：2026-05-18</span> 
+                    <span>最近更新：2026-11-29</span> 
                 
                 
                     
@@ -399,7 +399,7 @@ mjx-container[display="true"] + br {
 <h2 id="Rust中的动态内存分配"><a href="#Rust中的动态内存分配" class="headerlink" title="Rust中的动态内存分配"></a>Rust中的动态内存分配</h2><p>目前为止我们的操作系统中只有静态分配的功能，缺少灵活性，需要进一步实现动态内存分配的能力。这需要操作系统提供堆和与堆相关的一些功能：分配和释放内存的接口、空闲空间管理的算法、建立在堆上的数据结构。</p>
 <p>Rust的标准库中有许多堆数据结构，主要是基于智能指针实现的，智能指针是对堆上数据进行管理的，除了地址以外还有一些其它信息。在智能指针的基础上实现了例如 <code>Vec</code>, <code>BTreeMap</code> 等数据结构。</p>
 <p>要在操作系统中实现上述的功能，需要利用 <code>alloc</code> 库定义的接口来实现基本的动态内存分配器。实现类似C语言中的 <code>malloc</code> 和 <code>free</code> 接口，然后根据 <code>alloc</code> 留好的接口提供全局动态内存分配器。</p>
-<h2 id="地址空间"><a href="#地址空间" class="headerlink" title="地址空间"></a>地址空间</h2><p><a target="_blank" rel="noopener" href="http://derfflinger.top/2024/10/03/Lec28-31%20Virtual%20Memory,%20IO/#VirtualMemory">Lec28-31 Virtual Memory, IO#Virtual Memory</a>, 和OSTEP的13-16章</p>
+<h2 id="地址空间"><a href="#地址空间" class="headerlink" title="地址空间"></a>地址空间</h2><p><a href="https://sms-derfflinger.github.io/2024/10/03/Lec28-31%20Virtual%20Memory,%20IO/#Virtual-Memory">Lec28-31 Virtual Memory, IO#Virtual Memory</a>, 和OSTEP的13-16章</p>
 <h2 id="SV39多级页表的硬件机制"><a href="#SV39多级页表的硬件机制" class="headerlink" title="SV39多级页表的硬件机制"></a>SV39多级页表的硬件机制</h2><p>SV39中，通过修改 <code>satp</code> 寄存器启用分页功能，<code>satp</code> 寄存器分为3个字段，<code>MODE</code>, <code>ASID</code>, <code>PPN</code>。</p>
 <ul>
 <li><code>MODE</code> 控制CPU使用哪种页表实现，包括直接访问物理地址和启用分页机制。</li>
@@ -408,8 +408,8 @@ mjx-container[display="true"] + br {
 </ul>
 <p>SV39的地址格式中，虚拟地址39位，物理地址56位；虚拟地址中包含27位的虚拟页号和12位的页内偏移；物理地址中包含44位的物理页号和12位的页内偏移。这是因为单个页面的大小为4kb，需要用12位字节地址表示。地址转换是按页为单位进行的，页内偏移部分相同。其中，虚拟地址会被按符号位扩展到64位，只有最低的256GiB（当第 38 位为0时）以及最高的256GiB（当第38位为1时）是可能通过MMU检查的。</p>
 <p>在一个4kb大小的页表中，每8个字节（64位）是一个页表项，用到了54位，包括物理页号、和一些权限位。</p>
-<p>页表可以使用线性表简单实现，但是这样整段虚拟地址对应的页表都要放到内存中，会造成严重的浪费。优化可以采用按需分配，有多少已分配的虚拟页号，就维护多大的映射。可以使用多级页表，类似于一棵多叉树。SV39中采用的是三级页表，具体的查找过程如下：<a href="/img/rCore/asserts/Pasted%20image%2020250329174614.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/asserts/Pasted%20image%2020250329174614.png"></a><br>PPN用于查找物理页，可能是下一级页表或最终的物理页号；VPN分为3部分，每部分长9位，用于在一个页内查找页表项。最后的PPN和虚拟地址中的偏移段拼在一起就是最终的56位物理地址。</p>
-<p>TLB，即地址转换过程中的缓存<a target="_blank" rel="noopener" href="http://localhost:4000/2024/10/03/Lec28-31%20Virtual%20Memory,%20IO/#TranslationLookasideBuffers">Lec28-31 Virtual Memory, IO#Translation Lookaside Buffers</a>，在更换根页表后要使用 <code>sfence.vma</code> 指令刷新。</p>
+<p>页表可以使用线性表简单实现，但是这样整段虚拟地址对应的页表都要放到内存中，会造成严重的浪费。优化可以采用按需分配，有多少已分配的虚拟页号，就维护多大的映射。可以使用多级页表，类似于一棵多叉树。SV39中采用的是三级页表，具体的查找过程如下：<a href="/img/rCore/assets/Pasted%20image%2020250329174614.png" class="gallery-item" style="box-shadow: none;"> <img src="/img/rCore/assets/Pasted%20image%2020250329174614.png"></a><br>PPN用于查找物理页，可能是下一级页表或最终的物理页号；VPN分为3部分，每部分长9位，用于在一个页内查找页表项。最后的PPN和虚拟地址中的偏移段拼在一起就是最终的56位物理地址。</p>
+<p>TLB，即地址转换过程中的缓存<a href="https://sms-derfflinger.github.io/2024/10/03/Lec28-31%20Virtual%20Memory,%20IO/#Translation-Lookaside-Buffers">Lec28-31 Virtual Memory, IO#Translation Lookaside Buffers</a>，在更换根页表后要使用 <code>sfence.vma</code> 指令刷新。</p>
 <h2 id="管理SV39多级页表"><a href="#管理SV39多级页表" class="headerlink" title="管理SV39多级页表"></a>管理SV39多级页表</h2><p>在整块地址空间中，从起始地址到 <code>ekernel</code> 中是恒等映射，因此从 <code>ekernel</code> 到终止物理地址之间的空间，是用于需要存放应用数据或扩展应用的多级页表时分配空闲的物理页帧。</p>
 <p><code>rcore</code> 使用了一种比较简单的栈式物理页帧管理策略：</p>
 <figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// os/src/mm/frame_allocator.rs</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">pub</span> <span class="keyword">struct</span> <span class="title class_">StackFrameAllocator</span> {</span><br><span class="line">    current: <span class="type">usize</span>,  <span class="comment">//空闲内存的起始物理页号</span></span><br><span class="line">    end: <span class="type">usize</span>,      <span class="comment">//空闲内存的结束物理页号</span></span><br><span class="line">    recycled: <span class="type">Vec</span>&lt;<span class="type">usize</span>&gt;,</span><br><span class="line">}</span><br></pre></td></tr></table></figure>
